@@ -112,7 +112,6 @@ main {
     outline: none;
     padding: 0 18px;
     font-size: 0.95rem;
-    flex-shrink: 0;
 }
 
 .bg-dark-quaternary #busca::placeholder {
@@ -125,6 +124,7 @@ main {
     justify-content: center;
     align-items: center;
     color: var(--verde-escuro);
+     flex-shrink: 0;
 }
 
 .bg-dark-quaternary .icon {
