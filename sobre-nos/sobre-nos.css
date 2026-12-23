@@ -12,38 +12,57 @@ h1, h2, h3 {
 
 /* ── Hero ───────────────────────────────────────────── */
 .sc-hero {
-    padding: 60px 0 50px;
+    padding: 64px 0 54px;
     text-align: center;
     border-bottom: 1px solid var(--cinza-claro);
 }
 
+.sc-hero.bg-dark-primary {
+    border-bottom-color: var(--borda-dark);
+}
+
 .sc-hero h1 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(2rem, 5vw, 3.4rem);
     font-family: var(--poppins);
     margin: 8px 0 14px;
 }
 
 .sc-hero p {
-    font-size: 1.15rem;
+    font-size: 1.125rem;
     color: var(--cinza-texto);
-    max-width: 560px;
+    max-width: 580px;
     margin: 0 auto;
+    line-height: 1.6;
+}
+
+.sc-hero.bg-dark-primary p {
+    color: var(--cinza-texto-dark);
 }
 
 /* ── Label reutilizável ─────────────────────────────── */
-.sc-label {
+.sc-label,
+.sc-projeto-label {
     display: inline-block;
+    background-color: var(--verde-suave-bg);
+    padding: 5px 14px;
+    border-radius: 999px;
     font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: var(--verde-escuro);
-    margin-bottom: 10px;
+    color: var(--verde-escuro) !important;
+    margin-bottom: 12px;
+}
+
+.bg-dark-primary .sc-label,
+.bg-dark-quaternary .sc-label,
+.bg-dark-quaternary .sc-projeto-label {
+    color: var(--verde-claro) !important;
 }
 
 /* ── Seção Projeto ACEX I ───────────────────────────── */
 .sc-projeto {
-    padding: 70px 0;
+    padding: 72px 0;
 }
 
 .sc-projeto-grid {
@@ -61,9 +80,13 @@ h1, h2, h3 {
 }
 
 .sc-projeto-texto p {
-    font-size: 1rem;
+    font-size: 1.02rem;
     color: var(--cinza-texto);
-    line-height: 1.7;
+    line-height: 1.75;
+}
+
+.bg-dark-quaternary .sc-projeto-texto p {
+    color: var(--cinza-texto-dark);
 }
 
 /* Cards AC / AB / ON */
@@ -74,56 +97,63 @@ h1, h2, h3 {
 }
 
 .sc-card {
-    background: #fff;
+    background-color: var(--bg-secondary);
     border: 1px solid var(--cinza-claro);
-    border-radius: 14px;
-    padding: 20px 22px;
+    border-radius: 16px;
+    padding: 22px 24px;
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    transition: box-shadow 0.2s, transform 0.2s;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 
 .sc-card:hover {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+    border-color: var(--verde-claro);
 }
 
 .sc-card-icon {
-    min-width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background-color: #d6eab0;
+    min-width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background-color: var(--verde-suave-bg);
     color: var(--verde-escuro);
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: var(--poppins);
+    flex-shrink: 0;
+}
+
+.bg-dark-quaternary .sc-card-icon {
+    color: var(--verde-claro);
 }
 
 .sc-card h3 {
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-family: var(--poppins);
     color: var(--produto-profundo);
     margin-bottom: 4px;
 }
 
 .sc-card p {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--cinza-texto);
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 /* ── Seção Bacharelado ──────────────────────────────── */
 .sc-bacharelado {
-    padding: 70px 0;
+    padding: 72px 0;
     text-align: center;
 }
 
 .sc-bacharelado h2 {
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
     font-family: var(--poppins);
     margin-bottom: 14px;
 }
@@ -131,40 +161,47 @@ h1, h2, h3 {
 .sc-bach-desc {
     font-size: 1.05rem;
     color: var(--cinza-texto);
-    max-width: 620px;
-    margin: 0 auto 40px;
-    line-height: 1.6;
+    max-width: 640px;
+    margin: 0 auto 42px;
+    line-height: 1.65;
+}
+
+.bg-dark-primary .sc-bach-desc,
+.bg-dark-quaternary .sc-bach-desc {
+    color: var(--cinza-texto-dark);
 }
 
 .sc-bach-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
     text-align: left;
 }
 
 .sc-bach-card {
-    background: #fff;
+    background-color: var(--bg-secondary);
     border: 1px solid var(--cinza-claro);
-    border-radius: 14px;
-    padding: 24px 20px;
-    transition: box-shadow 0.2s, transform 0.2s;
+    border-radius: 16px;
+    padding: 26px 22px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 
 .sc-bach-card:hover {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
-    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+    border-color: var(--verde-claro);
 }
 
 .sc-bach-icon {
     width: 48px;
     height: 48px;
-    border-radius: 10px;
-    background-color: #d6eab0;
+    border-radius: 12px;
+    background-color: var(--verde-suave-bg);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
 .sc-bach-icon i {
@@ -172,34 +209,38 @@ h1, h2, h3 {
     color: var(--verde-escuro);
 }
 
+.bg-dark-primary .sc-bach-icon i {
+    color: var(--verde-claro);
+}
+
 .sc-bach-card h3 {
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-family: var(--poppins);
     color: var(--produto-profundo);
     margin-bottom: 8px;
 }
 
 .sc-bach-card p {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--cinza-texto);
-    line-height: 1.55;
+    line-height: 1.6;
 }
 
 /* ── Seção O que oferecemos ─────────────────────────── */
 .sc-conteudo {
-    padding: 70px 0;
+    padding: 72px 0;
     text-align: center;
 }
 
 .sc-conteudo h2 {
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
     font-family: var(--poppins);
     margin-bottom: 14px;
 }
 
 .sc-oferta-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 24px;
     margin-top: 40px;
     text-align: left;
@@ -209,47 +250,79 @@ h1, h2, h3 {
     display: flex;
     gap: 18px;
     align-items: flex-start;
-    background: #fff;
+    background-color: var(--bg-secondary);
     border: 1px solid var(--cinza-claro);
-    border-radius: 14px;
-    padding: 22px 20px;
-    transition: box-shadow 0.2s, transform 0.2s;
+    border-radius: 16px;
+    padding: 24px 22px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 
 .sc-oferta-item:hover {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+    border-color: var(--verde-claro);
 }
 
 .sc-oferta-item > i {
-    font-size: 1.6rem;
+    font-size: 1.35rem;
     color: var(--verde-escuro);
-    margin-top: 2px;
-    min-width: 26px;
+    background-color: var(--verde-suave-bg);
+    min-width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bg-dark-quaternary .sc-oferta-item > i {
+    color: var(--verde-claro);
 }
 
 .sc-oferta-item h3 {
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-family: var(--poppins);
     color: var(--produto-profundo);
     margin-bottom: 6px;
 }
 
 .sc-oferta-item p {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--cinza-texto);
-    line-height: 1.5;
+    line-height: 1.55;
+}
+
+/* ── Suporte ao Modo Escuro nos Cards ───────────────── */
+.bg-dark-quaternary .sc-card,
+.bg-dark-primary .sc-bach-card,
+.bg-dark-quaternary .sc-oferta-item {
+    background-color: var(--bg-dark-senary);
+    border-color: var(--borda-dark);
+}
+
+.bg-dark-quaternary .sc-card h3,
+.bg-dark-primary .sc-bach-card h3,
+.bg-dark-quaternary .sc-oferta-item h3 {
+    color: #F2F5F2;
+}
+
+.bg-dark-quaternary .sc-card p,
+.bg-dark-primary .sc-bach-card p,
+.bg-dark-quaternary .sc-oferta-item p {
+    color: var(--cinza-texto-dark);
 }
 
 /* ── CTA ────────────────────────────────────────────── */
 .sc-cta {
-    background-color: var(--verde-escuro);
-    padding: 70px 0;
+    background: linear-gradient(135deg, var(--verde-escuro) 0%, #3F6111 100%);
+    padding: 76px 0;
     text-align: center;
 }
 
 .sc-cta h2 {
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-size: clamp(1.65rem, 3vw, 2.45rem);
     font-family: var(--poppins);
     color: #fff;
     margin-bottom: 12px;
@@ -257,15 +330,15 @@ h1, h2, h3 {
 
 .sc-cta p {
     font-size: 1.05rem;
-    color: rgba(255, 255, 255, 0.85);
-    max-width: 480px;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 500px;
     margin: 0 auto 36px;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
 .sc-cta-botoes {
     display: flex;
-    gap: 14px;
+    gap: 16px;
     justify-content: center;
     flex-wrap: wrap;
 }
@@ -274,37 +347,37 @@ h1, h2, h3 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 10px 24px;
-    border-radius: 999px;
-    font-size: 0.9rem;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 12px;
+    font-size: 0.95rem;
     font-weight: 700;
     font-family: var(--poppins);
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .sc-cta-btn.primario {
     background-color: #fff;
     color: var(--verde-escuro);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 }
 
 .sc-cta-btn.primario:hover {
-    background-color: var(--fundo-principal);
+    background-color: var(--bg-primary);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
 }
 
 .sc-cta-btn.secundario {
     background-color: transparent;
     color: #fff;
-    border: 2px solid rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.85);
 }
 
 .sc-cta-btn.secundario:hover {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.14);
     border-color: #fff;
     transform: translateY(-2px);
 }
@@ -319,17 +392,14 @@ h1, h2, h3 {
 
 @media (max-width: 768px) {
     .sc-hero {
-        padding: 40px 20px 36px;
+        padding: 44px 0 38px;
     }
 
     .sc-projeto,
     .sc-bacharelado,
-    .sc-conteudo {
-        padding: 50px 20px;
-    }
-
+    .sc-conteudo,
     .sc-cta {
-        padding: 50px 20px;
+        padding: 54px 0;
     }
 
     .sc-bach-cards,
@@ -348,9 +418,8 @@ h1, h2, h3 {
         align-items: center;
     }
 
-    .sc-cta .btn-inicio {
+    .sc-cta-btn {
         width: 100%;
         max-width: 300px;
-        text-align: center;
     }
 }

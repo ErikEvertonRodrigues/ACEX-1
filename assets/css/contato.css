@@ -1,116 +1,146 @@
-@import url('variables.css');
+@import url('./variables.css');
 
-/* Parte inicial, resets e etc.*/
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-body {
-    color: var(--text);
-    min-height: 100vh;
-}
-
-/* Quarta section */
-
-.contato {
-    background-color: #f7f1e5;
-    padding: 40px 0;
-    margin-left: -30px;
-    margin-right: -30px;
-}
-
-.contato .container {
+/* Card de newsletter utilizado na página de vídeo do curso (#container-contato) */
+#container-contato {
+    width: 100%;
+    max-width: 900px;
+    margin: 56px 0 0;
+    padding: 32px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--cinza-claro);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 40px;
+    flex-direction: column;
+    gap: 24px;
 }
 
-.grupo-inputs {
-    display: flex;
-    flex: 1;
-    border: 1px solid #d8c7a6;
-    border-radius: 10px;
-    overflow: hidden;
+.bg-dark-quaternary #container-contato {
+    background-color: var(--bg-dark-senary);
+    border-color: var(--borda-dark);
 }
 
-.grupo-inputs input {
-    flex: 1;
-    height: 56px;
-    border: none;
-    outline: none;
-    padding: 0 16px;
-    border-radius: 0;
-}
-
-.grupo-inputs input:first-child {
-    border-right: 1px solid #d8c7a6;
-}
-
-.texto {
-    flex: 1;
-}
-
-.texto h2 {
+#container-contato .texto h2 {
     font-family: var(--poppins);
-    font-size: 2rem;
-    margin-bottom: 10px;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    margin-bottom: 6px;
 }
 
-.texto p {
-    font-size: 1.2rem;
-    line-height: 1.5;
+#container-contato .texto p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--cinza-texto);
 }
 
-.dados {
-    flex: 1.5;
+.bg-dark-quaternary #container-contato .texto p {
+    color: var(--cinza-texto-dark);
 }
 
-.dados form {
+#container-contato .dados {
+    width: 100%;
+}
+
+#container-contato .dados form {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-.dados form button {
-    height: 58px;
-    padding: 0 30px;
-    border: none;
-    border-radius: 10px;
-    background: var(--verde-escuro);
-    color: #fff;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: .3s;
+#container-contato .grupo-inputs {
+    display: flex;
+    flex: 1;
+    background: var(--bg-quaternary);
+    border: 1.5px solid var(--cinza-claro);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.dados form button:hover {
+.bg-dark-quaternary #container-contato .grupo-inputs {
+    background: var(--bg-dark-quaternary);
+    border-color: var(--borda-dark);
+}
+
+#container-contato .grupo-inputs:focus-within {
+    border-color: var(--verde-escuro);
+    box-shadow: 0 0 0 3px var(--verde-suave-bg);
+}
+
+#container-contato .grupo-inputs input {
+    flex: 1;
+    height: 52px;
+    border: none;
+    outline: none;
+    padding: 0 16px;
+    font-size: 0.95rem;
+    background: transparent;
+    color: var(--produto-profundo);
+}
+
+.bg-dark-quaternary #container-contato .grupo-inputs input {
+    color: #F2F5F2;
+}
+
+.bg-dark-quaternary #container-contato .grupo-inputs input::placeholder {
+    color: var(--cinza-texto-dark);
+}
+
+#container-contato .grupo-inputs input:first-child {
+    border-right: 1px solid var(--cinza-claro);
+}
+
+.bg-dark-quaternary #container-contato .grupo-inputs input:first-child {
+    border-right-color: var(--borda-dark);
+}
+
+#container-contato .dados form button {
+    height: 52px;
+    padding: 0 26px;
+    border: none;
+    border-radius: 12px;
+    background: var(--verde-escuro);
+    color: #fff;
+    font-size: 0.96rem;
+    font-weight: 600;
+    font-family: var(--poppins);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#container-contato .dados form button:hover {
     background: var(--verde-hover);
     transform: translateY(-2px);
 }
 
+#container-contato .dados form button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
 
-@media (max-width: 1300px) {
-    .contato .container {
-        flex-direction: column;
-        text-align: center;
+@media (max-width: 1100px) {
+    #container-contato {
+        padding: 24px 20px;
     }
 
-    .dados {
+    #container-contato .dados form,
+    #container-contato .grupo-inputs {
+        flex-direction: column;
         width: 100%;
     }
 
-    .dados form {
-        flex-direction: column;
-    }
-
-    .dados form input,
-    .dados form button {
+    #container-contato .grupo-inputs input,
+    #container-contato .dados form button {
         width: 100%;
     }
-    
+
+    #container-contato .grupo-inputs input:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--cinza-claro);
+    }
+
+    .bg-dark-quaternary #container-contato .grupo-inputs input:first-child {
+        border-bottom-color: var(--borda-dark);
+    }
 }
