@@ -3,55 +3,55 @@ import { themes } from "./data/themes.js";
 const hamburguer = document.querySelector(".hamburguer-container");
 const navigation = document.querySelector(".navigation-mob");
 
-hamburguer.addEventListener("click", () => {
-  hamburguer.classList.toggle("active");
-  navigation.classList.toggle("active");
+function toggleMenu() {
+    hamburguer?.classList.toggle("active");
+    navigation?.classList.toggle("active");
+}
+
+hamburguer?.addEventListener("click", toggleMenu);
+hamburguer?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleMenu();
+    }
 });
 
 const links = document.querySelectorAll('.nav-link');
 
 function normalize(path) {
-  path = path.replace(/index\.html$/, '');
-  path = path.replace(/\.html$/, '');
-
-  if (path.endsWith('/') && path.length > 1) {
-      path = path.slice(0, -1);
-  }
-
-  return path;
+    let normalized = path.replace(/index\.html$/, '').replace(/\.html$/, '');
+    if (normalized.endsWith('/') && normalized.length > 1) {
+        normalized = normalized.slice(0, -1);
+    }
+    return normalized;
 }
 
 const currentPage = normalize(window.location.pathname);
 
 links.forEach(link => {
-  const path = normalize(link.pathname);
-
-  if (path === currentPage) {
-    link.classList.add('active');
-  }
+    const path = normalize(link.pathname);
+    if (path === currentPage) {
+        link.classList.add('active');
+    }
 });
 
 document.addEventListener('click', (event) => {
-  const hamburguerClicked = hamburguer.contains(event.target);
-  const navigationClicked = navigation.contains(event.target);
+    if (!hamburguer || !navigation) return;
+    const hamburguerClicked = hamburguer.contains(event.target);
+    const navigationClicked = navigation.contains(event.target);
 
-  if (!hamburguerClicked && !navigationClicked && navigation.classList.contains("active")) {
-    toggle();
-  }
+    if (!hamburguerClicked && !navigationClicked && navigation.classList.contains("active")) {
+        toggleMenu();
+    }
 });
 
 window.addEventListener('scroll', () => {
-  if (hamburguer.classList.contains('active') && navigation.classList.contains('active')) {
-    toggle();
-  }
+    if (hamburguer?.classList.contains('active') && navigation?.classList.contains('active')) {
+        toggleMenu();
+    }
 });
 
-function toggle() {
-  hamburguer.classList.toggle("active");
-  navigation.classList.toggle("active");
-}
-
-/* TEMA ESCURO */
+/* ── Tema Claro / Escuro ────────────────────────────── */
 
 const themeButton = document.querySelector(".theme-button");
 const themeToggle = document.getElementById("theme-toggle");
@@ -61,64 +61,74 @@ const logoFooter = document.querySelector('#logo-footer');
 const logoIfba = document.querySelector('#logo-ifba');
 
 let isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+let savedTheme = null;
 
-const savedTheme = localStorage.getItem("theme");
-
-const classMap = {
-  "bg-primary": "bg-dark-primary",
-  "color-primary": "color-dark-primary",
-  "bg-secundary": "bg-dark-secondary",
-  "bg-tertiary": "bg-dark-tertiary",
-  "bg-quaternary": "bg-dark-quaternary",
-  "bg-quinary": "bg-dark-quinary",
-  "bg-senary": "bg-dark-senary"
+try {
+    savedTheme = localStorage.getItem("theme");
+} catch {
+    savedTheme = null;
 }
 
-function swapThemes(toDark) {
-  Object.entries(classMap).forEach(([light, dark]) => {
-    const from = toDark ? light : dark;
-    const to = toDark ? dark : light;
+const classMap = {
+    "bg-primary": "bg-dark-primary",
+    "color-primary": "color-dark-primary",
+    "bg-secondary": "bg-dark-secondary",
+    "bg-tertiary": "bg-dark-tertiary",
+    "bg-quaternary": "bg-dark-quaternary",
+    "bg-quinary": "bg-dark-quinary",
+    "bg-senary": "bg-dark-senary"
+};
 
-    document.querySelectorAll(`.${from}`).forEach(el => {
-      el.classList.replace(from, to);
+function swapThemes(toDark) {
+    Object.entries(classMap).forEach(([light, dark]) => {
+        const from = toDark ? light : dark;
+        const to = toDark ? dark : light;
+
+        document.querySelectorAll(`.${from}`).forEach(el => {
+            el.classList.replace(from, to);
+        });
     });
-  });
+}
+
+export function getSavedTheme() {
+    try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "dark" || theme === "light") return theme;
+    } catch {
+        // Ignora erro se localStorage estiver bloqueado
+    }
+    return isDark ? "dark" : "light";
 }
 
 export function applyTheme(theme) {
-  localStorage.setItem("theme", theme);
-  const currentTheme = themes[theme];
-  
-  themeButton.innerHTML = currentTheme.icon;
-  logo.src = currentTheme.logo;
-  logoFooter?.setAttribute("src", currentTheme.logoFooter);
-  logoIfba?.setAttribute("src", currentTheme.logoIfba);
+    const validTheme = theme === "dark" || theme === "light" ? theme : getSavedTheme();
+    const currentTheme = themes[validTheme];
+    if (!currentTheme) return;
 
-  swapThemes(true ? theme == 'dark' : false);
+    isDark = validTheme === "dark";
+
+    try {
+        localStorage.setItem("theme", validTheme);
+    } catch {
+        // Ignora erro se localStorage estiver bloqueado
+    }
+
+    if (themeToggle) themeToggle.checked = isDark;
+    if (themeButton) themeButton.innerHTML = currentTheme.icon;
+    if (logo) logo.src = currentTheme.logo;
+    logoFooter?.setAttribute("src", currentTheme.logoFooter);
+    logoIfba?.setAttribute("src", currentTheme.logoIfba);
+
+    swapThemes(isDark);
 }
 
 function changeTheme() {
-  isDark = !isDark;
-  console.log(isDark);
-  if (isDark) {
-    applyTheme('dark');
-  } else {
-    applyTheme('light');
-  }
+    applyTheme(isDark ? 'light' : 'dark');
 }
 
-themeButton.addEventListener('click', () => {
-  changeTheme();
+themeButton?.addEventListener('click', changeTheme);
+themeToggle?.addEventListener('change', (event) => {
+    applyTheme(event.target.checked ? 'dark' : 'light');
 });
 
-themeToggle.addEventListener('change', () => {
-  changeTheme();
-});
-
-if (savedTheme) {
-  themeToggle.cheked = savedTheme === "dark" ? true : false;
-  applyTheme(savedTheme);
-} else {
-  const systemTheme = isDark ? "dark" : "light";
-  applyTheme(systemTheme);
-}
+applyTheme(savedTheme || (isDark ? "dark" : "light"));

@@ -1,4 +1,4 @@
-import { applyTheme } from "./script.js";
+import { applyTheme, getSavedTheme } from "./script.js";
 
 let ebooks = [];
 let quantidadeExibida = 8;
@@ -11,59 +11,67 @@ const inputBusca = document.querySelector('#busca');
 const btnTodos = document.querySelector('#todos');
 const btnLimpar = document.querySelector('#limpar');
 const btnCarregarMais = document.querySelector('.carregar_mais');
-
+const containerCards = document.querySelector('.content');
 const contadorEbooks = document.querySelector('#contador-ebooks');
+const botoesFiltro = document.querySelectorAll('.btn-filtros');
+
+function normalizarCaminhoSubpagina(caminho) {
+    if (!caminho) return '';
+    if (/^https?:\/\//i.test(caminho)) return caminho;
+    return caminho.replace(/^\.\/assets\//, '../assets/');
+}
 
 async function carregarEbooks() {
     try {
         const resposta = await fetch('../assets/js/data/ebooks.json');
+        if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
         ebooks = await resposta.json();
 
         gerarEbooks(ebooks.slice(0, quantidadeExibida));
         atualizarContador(ebooks.length);
         atualizarBotaoCarregarMais();
-
     } catch (erro) {
-        console.log('Erro ao carregar o JSON:', erro);
+        console.error('Erro ao carregar o JSON de e-books:', erro);
+        if (containerCards) {
+            containerCards.innerHTML = `
+                <div class="sem-resultados">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h3>Não foi possível carregar os e-books</h3>
+                    <p>Verifique sua conexão ou tente recarregar a página.</p>
+                </div>
+            `;
+        }
     }
 }
 
 function atualizarContador(quantidade) {
-    contadorEbooks.textContent = quantidade;
+    if (contadorEbooks) {
+        contadorEbooks.textContent = quantidade;
+    }
 }
 
-carregarEbooks();
-
 function atualizarBotaoCarregarMais() {
-    const buscaAtiva = inputBusca.value.trim() !== '';
+    if (!btnCarregarMais) return;
+    const buscaAtiva = inputBusca && inputBusca.value.trim() !== '';
     const filtrosAtivos = filtrosSelecionados.size > 0;
 
-    if (buscaAtiva || filtrosAtivos) {
+    if (buscaAtiva || filtrosAtivos || quantidadeExibida >= ebooks.length) {
         btnCarregarMais.style.display = 'none';
         return;
     }
 
-    btnCarregarMais.style.display =
-        quantidadeExibida >= ebooks.length
-            ? 'none'
-            : 'block';
+    btnCarregarMais.style.display = 'block';
 }
 
 function aplicarFiltros() {
-
-    const termoBuscado = inputBusca.value.toLowerCase().trim();
+    const termoBuscado = (inputBusca?.value || '').toLowerCase().trim();
 
     const ebooksFiltrados = ebooks.filter(ebook => {
-
-        const tituloOk = (ebook.titulo || '')
-            .toLowerCase()
-            .includes(termoBuscado);
-
+        const tituloOk = (ebook.titulo || '').toLowerCase().includes(termoBuscado);
+        const categoriaEbook = (ebook.categoria || '').toLowerCase();
         const categoriaOk =
             filtrosSelecionados.size === 0 ||
-            filtrosSelecionados.has(
-                (ebook.categoria || '').toLowerCase()
-            );
+            filtrosSelecionados.has(categoriaEbook);
 
         return tituloOk && categoriaOk;
     });
@@ -71,35 +79,45 @@ function aplicarFiltros() {
     gerarEbooks(ebooksFiltrados);
     atualizarContador(ebooksFiltrados.length);
 
-    btnCarregarMais.style.display = 'none';
+    if (btnCarregarMais) {
+        btnCarregarMais.style.display = 'none';
+    }
 }
 
-inputBusca.addEventListener('input', aplicarFiltros);
+function resetarFiltros() {
+    filtrosSelecionados.clear();
+    botoesFiltro.forEach(botao => botao.classList.remove('ativo'));
 
-filterForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-});
+    if (inputBusca) inputBusca.value = '';
+    quantidadeExibida = 8;
+
+    gerarEbooks(ebooks.slice(0, quantidadeExibida));
+    atualizarContador(ebooks.length);
+    atualizarBotaoCarregarMais();
+}
 
 function gerarCard(ebook) {
-
-    const tagColor = ebook.categoria
+    const tagColor = (ebook.categoria || '')
         .toLowerCase()
         .replace(/\s+/g, '-');
 
+    const caminhoImagem = normalizarCaminhoSubpagina(ebook.imagem);
+    const caminhoPdf = normalizarCaminhoSubpagina(ebook.pdf);
+
     return `
-        <div class="card bg-senary" data-pdf="${ebook.pdf}">
+        <div class="card bg-senary" data-pdf="${caminhoPdf}">
             <span class="tag ${tagColor}">
                 ${ebook.categoria}
             </span>
 
             <img
                 class="card-image"
-                src="${ebook.imagem}"
+                src="${caminhoImagem}"
                 alt="${ebook.titulo}"
             >
 
             <div class="card-info">
-                <h2 class="color-primary">${ebook.titulo.substring(0, 40)}</h2>
+                <h2 class="color-primary">${ebook.titulo}</h2>
 
                 <p class="autor color-primary">${ebook.autor}</p>
 
@@ -108,7 +126,7 @@ function gerarCard(ebook) {
                     ${ebook.paginas} páginas
                 </p>
 
-                <a class="download" href="${ebook.pdf}" download="${ebook.titulo}.pdf">
+                <a class="download" href="${caminhoPdf}" download="${ebook.titulo}.pdf">
                     <i class="fa-solid fa-download"></i>
                     Baixar PDF
                 </a>
@@ -118,104 +136,67 @@ function gerarCard(ebook) {
 }
 
 function gerarEbooks(lista) {
+    if (!containerCards) return;
 
-    const mainCards = document.querySelector('.content');
+    if (lista.length === 0) {
+        containerCards.innerHTML = `
+            <div class="sem-resultados">
+                <i class="fa-solid fa-book-open"></i>
+                <h3>Nenhum e-book encontrado</h3>
+                <p>Tente buscar outro termo ou limpar os filtros selecionados.</p>
+            </div>
+        `;
+        return;
+    }
 
-    if (!mainCards) return;
-
-    const htmlMainCards = lista
-        .map(ebook => gerarCard(ebook))
-        .join('');
-
-    mainCards.innerHTML = htmlMainCards;
-    applyTheme(localStorage.getItem("theme"));
+    containerCards.innerHTML = lista.map(ebook => gerarCard(ebook)).join('');
+    applyTheme(getSavedTheme());
 }
 
-// Clicar no card abre o e-book online; o botão "Baixar PDF" segue baixando direto
-document.querySelector('.content').addEventListener('click', (evento) => {
+inputBusca?.addEventListener('input', aplicarFiltros);
 
+filterForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+});
+
+// Clicar no card abre o e-book online; o botão "Baixar PDF" segue baixando direto
+containerCards?.addEventListener('click', (evento) => {
     if (evento.target.closest('.download')) return;
 
     const card = evento.target.closest('.card[data-pdf]');
-
     if (card && card.dataset.pdf) {
-        window.open(card.dataset.pdf, '_blank');
+        window.open(card.dataset.pdf, '_blank', 'noopener,noreferrer');
     }
 });
 
-const botoesFiltro = document.querySelectorAll('.btn-filtros');
-
 botoesFiltro.forEach(botao => {
-
     botao.addEventListener('click', () => {
+        if (botao.id === 'todos' || botao.id === 'limpar') return;
 
-        const categoria = botao.textContent
+        const categoria = (botao.dataset.categoria || botao.textContent)
             .trim()
             .toLowerCase();
 
-        if (categoria === 'todos' || categoria === 'limpar') {
-            return;
-        }
-
         if (filtrosSelecionados.has(categoria)) {
-
             filtrosSelecionados.delete(categoria);
             botao.classList.remove('ativo');
-
         } else {
-
             filtrosSelecionados.add(categoria);
             botao.classList.add('ativo');
         }
 
         aplicarFiltros();
-
     });
-
 });
 
-btnTodos.addEventListener('click', () => {
+btnTodos?.addEventListener('click', resetarFiltros);
+btnLimpar?.addEventListener('click', resetarFiltros);
 
-    filtrosSelecionados.clear();
-
-    botoesFiltro.forEach(botao => {
-        botao.classList.remove('ativo');
-    });
-
-    inputBusca.value = '';
-    quantidadeExibida = 8;
-
-    gerarEbooks(ebooks.slice(0, quantidadeExibida));
-    atualizarContador(ebooks.length);
-    atualizarBotaoCarregarMais();
-
-});
-
-btnLimpar.addEventListener('click', () => {
-
-    filtrosSelecionados.clear();
-
-    botoesFiltro.forEach(botao => {
-        botao.classList.remove('ativo');
-    });
-
-    inputBusca.value = '';
-    quantidadeExibida = 8;
-
-    gerarEbooks(ebooks.slice(0, quantidadeExibida));
-    atualizarContador(ebooks.length);
-    atualizarBotaoCarregarMais();
-
-});
-
-btnCarregarMais.addEventListener('click', () => {
-
+btnCarregarMais?.addEventListener('click', () => {
     quantidadeExibida += 8;
-
-    gerarEbooks(
-        ebooks.slice(0, quantidadeExibida)
-    );
+    gerarEbooks(ebooks.slice(0, quantidadeExibida));
     atualizarContador(ebooks.length);
     atualizarBotaoCarregarMais();
-
 });
+
+carregarEbooks();

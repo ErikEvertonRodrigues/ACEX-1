@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre Nós | Mandacaru Tech</title>
+    <link rel="icon" href="../assets/imgs/cacto_1080p (1).svg" type="image/svg+xml">
     <script src="https://kit.fontawesome.com/898f59f198.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="./sobre-nos.css">
@@ -15,35 +16,33 @@
                 <a href="../index.html"><img id="logo" class="logo" src="" alt="Mandacaru Tech"></a>
             </div>
 
-            <ul class="hamburguer-container hide" type="none">
+            <ul class="hamburguer-container hide" role="button" aria-label="Abrir menu" tabindex="0">
                 <li class="hamburguer bg-quinary"></li>
                 <li class="hamburguer bg-quinary"></li>
                 <li class="hamburguer bg-quinary"></li>
             </ul>
 
             <nav class="navigation">
-                <ul type="none">
-                    <li><a class="nav-link color-primary" href="../index.html">Inicio</a></li>
-                    <li><a class="nav-link color-primary" href="./sobre-nos.html">Sobre Nós</a></li>
+                <ul>
+                    <li><a class="nav-link color-primary" href="../index.html">Início</a></li>
+                    <li><a class="nav-link color-primary active" href="./sobre-nos.html">Sobre Nós</a></li>
                     <li><a class="nav-link color-primary" href="../minicursos/cursos.html">Minicursos</a></li>
                     <li><a class="nav-link color-primary" href="../ebooks/ebooks.html">E-books</a></li>
                 </ul>
             </nav>
 
-            <button class="theme-button">
-                
-            </button>
+            <button class="theme-button" type="button" aria-label="Alternar tema claro e escuro"></button>
         </div>
 
         <nav class="navigation-mob">
-            <ul type="none">
-                <li><a class="nav-link" href="../index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <ul>
+                <li><a class="nav-link" href="../index.html"><i class="fa-solid fa-house"></i> Início</a></li>
                 <li><a class="nav-link active" href="./sobre-nos.html"><i class="fa-solid fa-circle-question"></i> Sobre Nós</a></li>
                 <li><a class="nav-link" href="../minicursos/cursos.html"><i class="fa-solid fa-play"></i> Minicursos</a></li>
                 <li><a class="nav-link" href="../ebooks/ebooks.html"><i class="fa-solid fa-book"></i> E-books</a></li>
                 <li>
                     <div>
-                        <label class="switch">
+                        <label class="switch" aria-label="Alternar tema claro e escuro">
                             <input type="checkbox" id="theme-toggle">
                             <span class="slider"></span>
                         </label>
@@ -54,7 +53,6 @@
     </header>
 
     <main>
-
         <!-- Hero -->
         <section class="sc-hero bg-primary">
             <div class="container">
@@ -68,7 +66,7 @@
         <section class="sc-projeto bg-quaternary">
             <div class="container sc-projeto-grid">
                 <div class="sc-projeto-texto">
-                    <span class="sc-projeto-label color-primary">Projeto ACEX I</span>
+                    <span class="sc-projeto-label">Projeto ACEX I</span>
                     <h2 class="color-primary">Tecnologia, aprendizagem e extensão</h2>
                     <p>
                         O Mandacaru Tech é uma iniciativa desenvolvida pela turma de ACEX I,
@@ -82,18 +80,24 @@
                 <div class="sc-projeto-cards">
                     <div class="sc-card">
                         <div class="sc-card-icon">AC</div>
-                        <h3>Produção estudantil</h3>
-                        <p>Materiais criados pelos alunos ao longo do semestre.</p>
+                        <div>
+                            <h3>Produção estudantil</h3>
+                            <p>Materiais criados pelos alunos ao longo do semestre.</p>
+                        </div>
                     </div>
                     <div class="sc-card">
                         <div class="sc-card-icon">AB</div>
-                        <h3>Conteúdo aberto à comunidade</h3>
-                        <p>Aprendizagem acessível para públicos externos à disciplina.</p>
+                        <div>
+                            <h3>Conteúdo aberto à comunidade</h3>
+                            <p>Aprendizagem acessível para públicos externos à disciplina.</p>
+                        </div>
                     </div>
                     <div class="sc-card">
                         <div class="sc-card-icon">ON</div>
-                        <h3>Integração com YouTube e Instagram</h3>
-                        <p>Vídeos, divulgações e materiais disponíveis em canais online.</p>
+                        <div>
+                            <h3>Integração com YouTube e Instagram</h3>
+                            <p>Vídeos, divulgações e materiais disponíveis em canais online.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -196,32 +200,31 @@
                 </div>
             </div>
         </section>
-
     </main>
 
     <footer class="bg-primary">
         <div class="footer-container">
             <div class="footer-col footer-logo">
-                <img id="logo-footer" class="logo" src="" alt="">
+                <img id="logo-footer" class="logo" src="" alt="Mandacaru Tech">
             </div>
             <div class="footer-col footer-logo">
-                <img id="logo-ifba" class="logo" src="../assets/imgs/logo-ifba.png" alt="">
+                <img id="logo-ifba" class="logo" src="" alt="IFBA - Instituto Federal da Bahia">
             </div>
             <div class="footer-col">
                 <h3 class="color-primary">Redes Sociais</h3>
                 <p class="color-primary">Siga-nos nas redes sociais e fique por dentro das novidades</p>
                 <div class="redes">
-                    <a href="https://www.instagram.com/mandacarutech_ext/" target="_blank" rel="noopener noreferrer">
+                    <a href="https://www.instagram.com/mandacarutech_ext/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Mandacaru Tech">
                         <i class="fa-brands fa-instagram color-primary"></i>
                     </a>
-                    <a href="https://www.youtube.com/channel/UChwzBb_n08AIxxpH6Plk7ZQ" target="_blank" rel="noopener noreferrer">
+                    <a href="https://www.youtube.com/channel/UChwzBb_n08AIxxpH6Plk7ZQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube Mandacaru Tech">
                         <i class="fa-brands fa-youtube color-primary"></i>
                     </a>
                 </div>
             </div>
         </div>
         <div class="footer-desc">
-            <p class="color-primary">&copy; 2026 Mandacaru Tech. Todos os direitos reservados.</p>
+            <p class="color-primary">&copy; 2026 Mandacaru Tech — IFBA Campus Paulo Afonso. Todos os direitos reservados.</p>
         </div>
     </footer>
 
