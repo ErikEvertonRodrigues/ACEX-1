@@ -107,10 +107,12 @@ main {
 
 #busca {
     flex: 1;
+    min-width: 0;
     border: none;
     outline: none;
     padding: 0 18px;
     font-size: 0.95rem;
+    flex-shrink: 0;
 }
 
 .bg-dark-quaternary #busca::placeholder {
